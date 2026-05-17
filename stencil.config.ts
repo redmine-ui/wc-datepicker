@@ -1,7 +1,4 @@
 import { Config } from '@stencil/core';
-import { postcss } from '@stencil/postcss';
-import autoprefixer from 'autoprefixer';
-import postcssNested from 'postcss-nested';
 
 export const config: Config = {
   namespace: 'wc-datepicker',
@@ -31,10 +28,5 @@ export const config: Config = {
       type: 'www',
       serviceWorker: null
     }
-  ],
-  plugins: [
-    postcss({
-      plugins: [autoprefixer(), postcssNested()]
-    })
   ]
 };

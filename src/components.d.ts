@@ -6,28 +6,71 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { MonthChangedEventDetails, WCDatepickerLabels } from "./components/wc-datepicker/wc-datepicker";
+export { MonthChangedEventDetails, WCDatepickerLabels } from "./components/wc-datepicker/wc-datepicker";
 export namespace Components {
     interface WcDatepicker {
+        /**
+          * @default () => false
+         */
         "disableDate"?: (date: Date) => boolean;
+        /**
+          * @default false
+         */
         "disabled"?: boolean;
+        /**
+          * @default 'wc-datepicker'
+         */
         "elementClassName"?: string;
+        /**
+          * @default 0
+         */
         "firstDayOfWeek"?: number;
+        /**
+          * @default true
+         */
         "goToRangeStartOnSelect"?: boolean;
+        /**
+          * @default defaultLabels
+         */
         "labels"?: WCDatepickerLabels;
+        /**
+          * @default navigator?.language || 'en-US'
+         */
         "locale"?: string;
         "maxDate"?: string;
+        /**
+          * @default 365
+         */
         "maxSearchDays"?: number;
         "minDate"?: string;
+        /**
+          * @default false
+         */
         "navigateWeeks"?: boolean;
         "nextMonthButtonContent"?: string;
         "nextYearButtonContent"?: string;
         "previousMonthButtonContent"?: string;
         "previousYearButtonContent"?: string;
         "range"?: boolean;
+        /**
+          * @default false
+         */
         "showClearButton"?: boolean;
+        /**
+          * @default true
+         */
         "showMonthStepper"?: boolean;
+        /**
+          * @default false
+         */
         "showTodayButton"?: boolean;
+        /**
+          * @default false
+         */
         "showYearStepper"?: boolean;
+        /**
+          * @default getISODateString(new Date())
+         */
         "startDate"?: string;
         "value"?: Date | Date[];
     }
@@ -37,7 +80,19 @@ export interface WcDatepickerCustomEvent<T> extends CustomEvent<T> {
     target: HTMLWcDatepickerElement;
 }
 declare global {
+    interface HTMLWcDatepickerElementEventMap {
+        "selectDate": string | string[] | undefined;
+        "changeMonth": MonthChangedEventDetails;
+    }
     interface HTMLWcDatepickerElement extends Components.WcDatepicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLWcDatepickerElementEventMap>(type: K, listener: (this: HTMLWcDatepickerElement, ev: WcDatepickerCustomEvent<HTMLWcDatepickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLWcDatepickerElementEventMap>(type: K, listener: (this: HTMLWcDatepickerElement, ev: WcDatepickerCustomEvent<HTMLWcDatepickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLWcDatepickerElement: {
         prototype: HTMLWcDatepickerElement;
@@ -49,16 +104,43 @@ declare global {
 }
 declare namespace LocalJSX {
     interface WcDatepicker {
+        /**
+          * @default () => false
+         */
         "disableDate"?: (date: Date) => boolean;
+        /**
+          * @default false
+         */
         "disabled"?: boolean;
+        /**
+          * @default 'wc-datepicker'
+         */
         "elementClassName"?: string;
+        /**
+          * @default 0
+         */
         "firstDayOfWeek"?: number;
+        /**
+          * @default true
+         */
         "goToRangeStartOnSelect"?: boolean;
+        /**
+          * @default defaultLabels
+         */
         "labels"?: WCDatepickerLabels;
+        /**
+          * @default navigator?.language || 'en-US'
+         */
         "locale"?: string;
         "maxDate"?: string;
+        /**
+          * @default 365
+         */
         "maxSearchDays"?: number;
         "minDate"?: string;
+        /**
+          * @default false
+         */
         "navigateWeeks"?: boolean;
         "nextMonthButtonContent"?: string;
         "nextYearButtonContent"?: string;
@@ -67,22 +149,60 @@ declare namespace LocalJSX {
         "previousMonthButtonContent"?: string;
         "previousYearButtonContent"?: string;
         "range"?: boolean;
+        /**
+          * @default false
+         */
         "showClearButton"?: boolean;
+        /**
+          * @default true
+         */
         "showMonthStepper"?: boolean;
+        /**
+          * @default false
+         */
         "showTodayButton"?: boolean;
+        /**
+          * @default false
+         */
         "showYearStepper"?: boolean;
+        /**
+          * @default getISODateString(new Date())
+         */
         "startDate"?: string;
         "value"?: Date | Date[];
     }
+
+    interface WcDatepickerAttributes {
+        "disabled": boolean;
+        "elementClassName": string;
+        "firstDayOfWeek": number;
+        "goToRangeStartOnSelect": boolean;
+        "range": boolean;
+        "locale": string;
+        "maxDate": string;
+        "maxSearchDays": number;
+        "minDate": string;
+        "navigateWeeks": boolean;
+        "nextMonthButtonContent": string;
+        "nextYearButtonContent": string;
+        "previousMonthButtonContent": string;
+        "previousYearButtonContent": string;
+        "showClearButton": boolean;
+        "showMonthStepper": boolean;
+        "showTodayButton": boolean;
+        "showYearStepper": boolean;
+        "startDate": string;
+    }
+
     interface IntrinsicElements {
-        "wc-datepicker": WcDatepicker;
+        "wc-datepicker": Omit<WcDatepicker, keyof WcDatepickerAttributes> & { [K in keyof WcDatepicker & keyof WcDatepickerAttributes]?: WcDatepicker[K] } & { [K in keyof WcDatepicker & keyof WcDatepickerAttributes as `attr:${K}`]?: WcDatepickerAttributes[K] } & { [K in keyof WcDatepicker & keyof WcDatepickerAttributes as `prop:${K}`]?: WcDatepicker[K] };
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "wc-datepicker": LocalJSX.WcDatepicker & JSXBase.HTMLAttributes<HTMLWcDatepickerElement>;
+            "wc-datepicker": LocalJSX.IntrinsicElements["wc-datepicker"] & JSXBase.HTMLAttributes<HTMLWcDatepickerElement>;
         }
     }
 }
